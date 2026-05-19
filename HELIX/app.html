@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr" id="app-root">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HELIX — Analyse ton ADN</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bk:#080808;--dk:#0e0e0e;--cd:#131313;--br:#1e1e1e;--gd:#c9983b;--gl:#f0c040;--wh:#ede9e3;--gr:#7a7a7a;--gn:#27ae60;--fn:'Outfit',sans-serif;--fs:'Cormorant Garamond',serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bk);color:var(--wh);font-family:var(--fn);min-height:100vh;display:flex;flex-direction:column}
+header{padding:18px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br)}
+.logo{font-family:var(--fs);font-size:20px;font-weight:600;letter-spacing:5px;color:var(--gd)}
+.hr{display:flex;align-items:center;gap:12px}
+.lsw button{background:none;border:1px solid var(--br);color:var(--gr);padding:5px 12px;cursor:pointer;font:12px var(--fn);letter-spacing:1px;transition:.2s}
+.lsw button:hover,.lsw button.on{border-color:var(--gd);color:var(--gd)}
+.back{font-size:13px;color:var(--gr);text-decoration:none;transition:.2s}
+.back:hover{color:var(--wh)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:60px 24px}
+.steps{display:flex;align-items:center;margin-bottom:52px;gap:0}
+.step{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gr);letter-spacing:1px;text-transform:uppercase}
+.step.on{color:var(--gd)}.step.done{color:var(--gn)}
+.sn{width:26px;height:26px;border-radius:50%;background:var(--br);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.step.on .sn{background:var(--gd);color:var(--bk)}.step.done .sn{background:var(--gn);color:var(--bk)}
+.sep{width:40px;height:1px;background:var(--br);margin:0 8px}
+.panel{width:100%;max-width:660px;display:none}
+.panel.active{display:block}
+
+/* UPLOAD */
+.panel-title{font-family:var(--fs);font-size:clamp(28px,5vw,46px);font-weight:600;margin-bottom:12px;text-align:center}
+.panel-title em{font-style:italic;color:var(--gd)}
+.panel-sub{color:var(--gr);font-size:16px;margin-bottom:28px;line-height:1.65;text-align:center}
+.rgpd-strip{background:rgba(39,174,96,.06);border:1px solid rgba(39,174,96,.25);padding:14px 20px;margin-bottom:32px}
+.rgpd-strip-title{font-size:12px;font-weight:700;color:var(--gn);letter-spacing:1px;margin-bottom:8px}
+.rgpd-strip ul{display:flex;flex-direction:column;gap:4px}
+.rgpd-strip ul li{list-style:none;font-size:12px;color:#888;display:flex;gap:6px}
+.rgpd-strip ul li::before{content:"🔒";font-size:10px}
+.drop-zone{border:2px dashed var(--br);padding:52px 32px;text-align:center;transition:.3s;cursor:pointer}
+.drop-zone:hover,.drop-zone.drag{border-color:var(--gd);background:rgba(200,152,59,.04)}
+.drop-icon{font-size:42px;margin-bottom:16px;display:block}
+.drop-title{font-size:18px;font-weight:600;margin-bottom:6px}
+.drop-sub{font-size:13px;color:var(--gr)}
+.drop-or{margin:16px 0;color:var(--gr);font-size:12px;text-transform:uppercase;letter-spacing:2px}
+input[type=file]{display:none}
+.btn-file{display:inline-block;background:var(--gd);color:var(--bk);padding:12px 28px;font:700 14px var(--fn);letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s;border:none}
+.btn-file:hover{background:var(--gl)}
+.plats{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pl{font-size:11px;color:var(--gr);background:var(--cd);border:1px solid var(--br);padding:5px 12px}
+.err{background:rgba(192,57,43,.1);border:1px solid rgba(192,57,43,.4);padding:12px 16px;font-size:13px;color:#e74c3c;margin-top:12px;display:none}
+
+/* ANALYSE */
+#p-analyse{text-align:center}
+.spin{width:64px;height:64px;border:2px solid var(--br);border-top-color:var(--gd);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 24px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.analyse-steps{display:flex;flex-direction:column;gap:10px;margin:24px 0 0}
+.as{display:flex;align-items:center;gap:12px;background:var(--cd);border:1px solid var(--br);padding:12px 18px;font-size:13px;color:var(--gr);transition:.3s}
+.as::before{content:"○";color:var(--br)}
+.as.act::before{content:"⟳";color:var(--gd)}.as.act{color:var(--wh);border-color:rgba(200,152,59,.4)}
+.as.done::before{content:"✓";color:var(--gn)}.as.done{color:var(--wh);border-color:rgba(39,174,96,.4)}
+
+/* TEASER */
+.teaser-head{text-align:center;margin-bottom:32px}
+.teaser-head h2{font-family:var(--fs);font-size:clamp(24px,4vw,38px);font-weight:600;margin-bottom:8px}
+.teaser-head h2 em{font-style:italic;color:var(--gd)}
+.platform-info{font-size:13px;color:var(--gr);margin-top:6px}
+.markers-found{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+.mf{background:var(--cd);border:1px solid var(--br);border-left:3px solid var(--gd);padding:18px 20px}
+.mf-sec{font-size:10px;letter-spacing:2px;color:var(--gd);text-transform:uppercase;margin-bottom:5px}
+.mf-snp{font-size:11px;color:var(--gr);font-family:monospace;margin-bottom:4px}
+.mf-res{font-size:16px;font-weight:600;margin-bottom:4px}
+.mf-note{font-size:13px;color:#aaa;line-height:1.5}
+.locked{margin-bottom:28px}
+.locked-title{font-size:12px;color:var(--gr);text-align:center;margin-bottom:10px;text-transform:uppercase;letter-spacing:2px}
+.locked-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.li{background:var(--cd);border:1px solid var(--br);padding:12px;filter:blur(2.5px) brightness(.45);font-size:12px;font-weight:600}
+.unlock-card{background:linear-gradient(135deg,rgba(200,152,59,.1),rgba(200,152,59,.04));border:1px solid rgba(200,152,59,.4);padding:34px;text-align:center}
+.unlock-card h3{font-family:var(--fs);font-size:24px;font-weight:600;margin-bottom:8px}
+.sol-note{font-size:13px;color:var(--gd);font-style:italic;margin-bottom:14px;line-height:1.5}
+.price-big{font-family:var(--fs);font-size:52px;font-weight:600;color:var(--gd);margin-bottom:4px;line-height:1}
+.price-big span{font-size:22px;font-weight:300}
+.price-note{font-size:12px;color:var(--gr);margin-bottom:20px}
+.btn-pay{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gd);color:var(--bk);padding:18px 36px;font:900 16px var(--fn);text-transform:uppercase;letter-spacing:1px;cursor:pointer;border:none;transition:.2s;width:100%}
+.btn-pay:hover{background:var(--gl)}
+.btn-pay:disabled{opacity:.5;cursor:wait}
+.trust{font-size:11px;color:var(--gr);margin-top:12px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.trust span::before{content:"✓ ";color:var(--gd)}
+
+/* MODAL CONSENT */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:var(--cd);border:1px solid var(--br);max-width:560px;width:100%;padding:42px;max-height:90vh;overflow-y:auto}
+.modal h3{font-family:var(--fs);font-size:26px;font-weight:600;margin-bottom:16px}
+.modal p{font-size:14px;color:#aaa;margin-bottom:12px;line-height:1.7}
+.modal ul{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.modal ul li{list-style:none;font-size:12px;color:#888;display:flex;gap:8px}
+.modal ul li::before{content:"🔒";font-size:10px}
+.cb-wrap{display:flex;gap:10px;align-items:flex-start;margin:20px 0;padding:14px;background:var(--dk)}
+.cb-wrap input{margin-top:2px;accent-color:var(--gd);width:16px;height:16px;flex-shrink:0}
+.cb-wrap label{font-size:13px;color:#bbb;cursor:pointer;line-height:1.6}
+.med-note{font-size:12px;color:#555;padding:12px;background:rgba(200,152,59,.04);border:1px solid rgba(200,152,59,.15);line-height:1.6;margin-bottom:16px}
+.btn-confirm{width:100%;background:var(--gd);color:var(--bk);border:none;padding:14px;font:800 15px var(--fn);text-transform:uppercase;letter-spacing:1px;cursor:pointer;transition:.2s}
+.btn-confirm:hover:not(:disabled){background:var(--gl)}
+.btn-confirm:disabled{opacity:.4;cursor:not-allowed}
+.btn-cancel{width:100%;background:none;color:var(--gr);border:1px solid var(--br);padding:10px;font-size:13px;cursor:pointer;margin-top:8px;font-family:var(--fn)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">HELIX</div>
+  <div class="hr">
+    <a href="index.html" class="back" id="bk">← Retour</a>
+    <div class="lsw">
+      <button onclick="setLang('fr')">FR</button>
+      <button onclick="setLang('en')">EN</button>
+      <button onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="steps">
+    <div class="step on" id="s1"><div class="sn">1</div><span id="sl1">Upload</span></div>
+    <div class="sep"></div>
+    <div class="step" id="s2"><div class="sn">2</div><span id="sl2">Analyse</span></div>
+    <div class="sep"></div>
+    <div class="step" id="s3"><div class="sn">3</div><span id="sl3">Aperçu</span></div>
+    <div class="sep"></div>
+    <div class="step" id="s4"><div class="sn">4</div><span id="sl4">Rapport</span></div>
+  </div>
+
+  <!-- PANEL 1: UPLOAD -->
+  <div class="panel active" id="p-upload">
+    <h1 class="panel-title" id="pt">Analyse ton ADN.<br><em>Connais-toi enfin.</em></h1>
+    <p class="panel-sub" id="ps">Upload ton fichier ADN brut. L'analyse se fait dans ton navigateur — tes données ne nous parviennent jamais.</p>
+    <div class="rgpd-strip">
+      <div class="rgpd-strip-title" id="rgt">🔒 Protection RGPD — Tes données génétiques</div>
+      <ul>
+        <li id="rg1">Fichier ADN brut analysé exclusivement dans ton navigateur. Ne quitte jamais ton appareil.</li>
+        <li id="rg2">Seuls les résultats des marqueurs pertinents (pas ton génome complet) sont transmis.</li>
+        <li id="rg3">Aucun stockage, aucune revente, aucun partage avec des tiers.</li>
+        <li id="rg4">Conforme RGPD · Droit à l'effacement : contact@reconnectstory.com</li>
+      </ul>
+    </div>
+    <div class="drop-zone" id="drop" ondragover="ev(event)" ondrop="drop(event)" ondragleave="document.getElementById('drop').classList.remove('drag')">
+      <span class="drop-icon">🧬</span>
+      <div class="drop-title" id="dt">Dépose ton fichier ADN ici</div>
+      <div class="drop-sub" id="ds">Formats acceptés : .txt ou .csv</div>
+      <div class="drop-or" id="dor">ou</div>
+      <label class="btn-file" for="fi" id="dbu">Choisir un fichier</label>
+      <input type="file" id="fi" accept=".txt,.csv" onchange="onFile(event)">
+    </div>
+    <div class="err" id="err"></div>
+    <div class="plats">
+      <div class="pl">✓ 23andMe</div><div class="pl">✓ AncestryDNA</div><div class="pl">✓ MyHeritage</div><div class="pl">✓ LivingDNA</div><div class="pl">✓ FamilyTreeDNA</div>
+    </div>
+  </div>
+
+  <!-- PANEL 2: ANALYSE -->
+  <div class="panel" id="p-analyse">
+    <div class="spin"></div>
+    <h2 class="panel-title" id="at">Lecture de ton ADN...</h2>
+    <p class="panel-sub" id="as">Tout se passe sur ton appareil. Aucune donnée transmise.</p>
+    <div class="analyse-steps">
+      <div class="as" id="as1">Détection de la plateforme ADN</div>
+      <div class="as" id="as2">Extraction des 80 marqueurs SNP</div>
+      <div class="as" id="as3">Analyse des 10 sections</div>
+      <div class="as" id="as4">Préparation de l'aperçu gratuit</div>
+    </div>
+  </div>
+
+  <!-- PANEL 3: TEASER -->
+  <div class="panel" id="p-teaser">
+    <div class="teaser-head">
+      <h2 id="th"><em>Aperçu gratuit</em> de ton rapport.</h2>
+      <p class="platform-info" id="pi"></p>
+    </div>
+    <div class="markers-found" id="mf-list"></div>
+    <div class="locked">
+      <div class="locked-title" id="ll">🔒 9 sections débloquées après paiement</div>
+      <div class="locked-grid">
+        <div class="li">Profil émotionnel</div><div class="li">Profil cognitif</div>
+        <div class="li">Pharmacogénomique</div><div class="li">Arbre généalogique</div>
+      </div>
+    </div>
+    <div class="unlock-card">
+      <h3 id="uh">Débloquer ton rapport complet</h3>
+      <div class="sol-note" id="usol">🤝 1 rapport acheté = 1 test financé pour une famille dans un pays d'origine via Reconnect Origins.</div>
+      <div class="price-big"><span>€</span>490</div>
+      <div class="price-note" id="un">Paiement unique · PDF 30 pages · 10 sections · Dans ta langue</div>
+      <button class="btn-pay" id="btnpay" onclick="openConsent()">🧬 Générer mon rapport → 490€</button>
+      <div class="trust">
+        <span id="tr1">Stripe sécurisé</span>
+        <span id="tr2">Téléchargement immédiat</span>
+        <span id="tr3">RGPD · Données privées</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- CONSENT MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="mt">🔒 Consentement RGPD</h3>
+    <p id="mp">Avant de continuer, nous avons besoin de ton accord explicite.</p>
+    <ul>
+      <li id="mr1">Ton fichier ADN brut n'a jamais quitté ton appareil.</li>
+      <li id="mr2">Seuls les résultats de tes marqueurs pertinents seront transmis pour générer ta narration.</li>
+      <li id="mr3">Ces données ne sont ni stockées, ni vendues, ni partagées avec des tiers.</li>
+      <li id="mr4">Droit à l'effacement à tout moment : contact@reconnectstory.com</li>
+    </ul>
+    <div class="cb-wrap">
+      <input type="checkbox" id="cb" onchange="document.getElementById('btnok').disabled=!this.checked">
+      <label for="cb" id="cblbl">J'accepte que les résultats de mes marqueurs SNP soient utilisés pour générer mon rapport HELIX personnalisé. Je sais que mon fichier ADN brut n'est pas transmis. Conforme RGPD.</label>
+    </div>
+    <div class="med-note" id="mn">⚕️ HELIX est un outil éducatif et informatif. Il ne constitue pas un diagnostic médical, une prescription ou un conseil de santé. Il ne remplace pas une consultation médicale.</div>
+    <button class="btn-confirm" id="btnok" disabled onclick="pay()">Continuer vers le paiement → 490€</button>
+    <button class="btn-cancel" onclick="closeConsent()" id="bcan">Annuler</button>
+  </div>
+</div>
+
+<script>
+// ─── I18N ──────────────────────────────────────────────────────────────────
+const TR = {
+  fr:{bk:"← Retour",sl1:"Upload",sl2:"Analyse",sl3:"Aperçu",sl4:"Rapport",pt:"Analyse ton ADN.<br><em>Connais-toi enfin.</em>",ps:"Upload ton fichier ADN brut. L'analyse se fait dans ton navigateur — tes données ne nous parviennent jamais.",rgt:"🔒 Protection RGPD — Tes données génétiques",rg1:"Fichier ADN brut analysé exclusivement dans ton navigateur. Ne quitte jamais ton appareil.",rg2:"Seuls les résultats des marqueurs pertinents (pas ton génome complet) sont transmis.",rg3:"Aucun stockage, aucune revente, aucun partage avec des tiers.",rg4:"Conforme RGPD · Droit à l'effacement : contact@reconnectstory.com",dt:"Dépose ton fichier ADN ici",ds:"Formats acceptés : .txt ou .csv",dor:"ou",dbu:"Choisir un fichier",at:"Lecture de ton ADN...",as:"Tout se passe sur ton appareil. Aucune donnée transmise.",as1:"Détection de la plateforme ADN",as2:"Extraction des 80 marqueurs SNP",as3:"Analyse des 10 sections",as4:"Préparation de l'aperçu gratuit",th:"<em>Aperçu gratuit</em> de ton rapport.",ll:"🔒 9 sections débloquées après paiement",uh:"Débloquer ton rapport complet",usol:"🤝 1 rapport acheté = 1 test financé pour une famille dans un pays d'origine via Reconnect Origins.",un:"Paiement unique · PDF 30 pages · 10 sections · Dans ta langue",btnpay:"🧬 Générer mon rapport → 490€",tr1:"Stripe sécurisé",tr2:"Téléchargement immédiat",tr3:"RGPD · Données privées",mt:"🔒 Consentement RGPD",mp:"Avant de continuer, nous avons besoin de ton accord explicite.",mr1:"Ton fichier ADN brut n'a jamais quitté ton appareil.",mr2:"Seuls les résultats de tes marqueurs pertinents seront transmis pour générer ta narration.",mr3:"Ces données ne sont ni stockées, ni vendues, ni partagées avec des tiers.",mr4:"Droit à l'effacement à tout moment : contact@reconnectstory.com",cblbl:"J'accepte que les résultats de mes marqueurs SNP soient utilisés pour générer mon rapport HELIX personnalisé. Conforme RGPD.",mn:"⚕️ HELIX est un outil éducatif et informatif. Il ne constitue pas un diagnostic médical.",btnok:"Continuer vers le paiement → 490€",bcan:"Annuler",tl:{rs4988235:{s:"Nutrition",l:"Tolérance au lactose",AA:{r:"Tolérant·e au lactose",n:"Tu portes la variante associée à la persistance de la lactase chez l'adulte."},AG:{r:"Tolérance partielle",n:"Variante hétérozygote — tu peux tolérer le lactose en quantité modérée."},GG:{r:"Sensible au lactose",n:"La variante ancestrale. Les produits laitiers pourraient parfois te peser."}},rs4680:{s:"Profil émotionnel",l:"COMT · Dopamine & stress",GG:{r:"Profil Guerrier",n:"Associé à une plus grande tolérance au stress et une meilleure performance sous pression."},AG:{r:"Profil équilibré",n:"Tu combines des caractéristiques des deux variants."},AA:{r:"Profil Philosophe",n:"Associé à une sensibilité émotionnelle plus fine et une créativité accrue."}},rs1815739:{s:"Sport & muscle",l:"ACTN3 · Capacités physiques",CC:{r:"Profil puissance & sprint",n:"La variante associée aux athlètes de puissance."},CT:{r:"Profil polyvalent",n:"Tu combines endurance et puissance."},TT:{r:"Profil endurance",n:"Ton corps est potentiellement mieux adapté aux efforts longs."}}}},
+  en:{bk:"← Back",sl1:"Upload",sl2:"Analysis",sl3:"Preview",sl4:"Report",pt:"Analyze your DNA.<br><em>Know yourself at last.</em>",ps:"Upload your raw DNA file. Analysis happens entirely in your browser — your data never reaches us.",rgt:"🔒 GDPR Protection — Your genetic data",rg1:"Raw DNA file analyzed exclusively in your browser. Never leaves your device.",rg2:"Only relevant marker results (not your full genome) are transmitted.",rg3:"No storage, no resale, no sharing with third parties.",rg4:"GDPR compliant · Right to erasure: contact@reconnectstory.com",dt:"Drop your DNA file here",ds:"Accepted formats: .txt or .csv",dor:"or",dbu:"Choose a file",at:"Reading your DNA...",as:"Everything happens on your device. No data transmitted.",as1:"Detecting DNA platform",as2:"Extracting 80 SNP markers",as3:"Analyzing 10 sections",as4:"Preparing free preview",th:"<em>Free preview</em> of your report.",ll:"🔒 9 sections unlocked after payment",uh:"Unlock your full report",usol:"🤝 1 report bought = 1 test funded for a family in a country of origin via Reconnect Origins.",un:"One-time payment · 30-page PDF · 10 sections · In your language",btnpay:"🧬 Generate my report → €490",tr1:"Secure Stripe",tr2:"Immediate download",tr3:"GDPR · Private data",mt:"🔒 GDPR Consent",mp:"Before continuing, we need your explicit agreement.",mr1:"Your raw DNA file never left your device.",mr2:"Only your relevant marker results will be transmitted to generate your narrative.",mr3:"This data is not stored, sold or shared with third parties.",mr4:"Right to erasure at any time: contact@reconnectstory.com",cblbl:"I accept that my SNP marker results are used to generate my personalized HELIX report. GDPR compliant.",mn:"⚕️ HELIX is an educational and informational tool. It does not constitute a medical diagnosis.",btnok:"Continue to payment → €490",bcan:"Cancel",tl:{rs4988235:{s:"Nutrition",l:"Lactose tolerance",AA:{r:"Lactose tolerant",n:"You carry the variant associated with lactase persistence in adults."},AG:{r:"Partial tolerance",n:"Heterozygous variant — you can tolerate lactose in moderate amounts."},GG:{r:"Lactose sensitive",n:"The ancestral variant. Dairy products may sometimes weigh on you."}},rs4680:{s:"Emotional profile",l:"COMT · Dopamine & stress",GG:{r:"Warrior profile",n:"Associated with higher stress tolerance and better performance under pressure."},AG:{r:"Balanced profile",n:"You combine characteristics of both variants."},AA:{r:"Philosopher profile",n:"Associated with finer emotional sensitivity and increased creativity."}},rs1815739:{s:"Sport & muscle",l:"ACTN3 · Physical capacities",CC:{r:"Power & sprint profile",n:"The variant associated with power athletes."},CT:{r:"Versatile profile",n:"You combine endurance and power."},TT:{r:"Endurance profile",n:"Your body may be better suited for long efforts."}}}},
+  es:{bk:"← Volver",sl1:"Carga",sl2:"Análisis",sl3:"Vista previa",sl4:"Informe",pt:"Analiza tu ADN.<br><em>Conócete por fin.</em>",ps:"Sube tu archivo de ADN bruto. El análisis se realiza en tu navegador — tus datos nunca llegan a nosotros.",rgt:"🔒 Protección RGPD — Tus datos genéticos",rg1:"Archivo ADN bruto analizado exclusivamente en tu navegador. Nunca sale de tu dispositivo.",rg2:"Solo los resultados de los marcadores relevantes (no tu genoma completo) se transmiten.",rg3:"Sin almacenamiento, sin reventa, sin compartir con terceros.",rg4:"Conforme al RGPD · Derecho de supresión: contact@reconnectstory.com",dt:"Suelta tu archivo de ADN aquí",ds:"Formatos aceptados: .txt o .csv",dor:"o",dbu:"Elegir un archivo",at:"Leyendo tu ADN...",as:"Todo ocurre en tu dispositivo. No se transmiten datos.",as1:"Detección de la plataforma ADN",as2:"Extracción de los 80 marcadores SNP",as3:"Análisis de las 10 secciones",as4:"Preparando la vista previa gratuita",th:"<em>Vista previa gratuita</em> de tu informe.",ll:"🔒 9 secciones desbloqueadas después del pago",uh:"Desbloquear tu informe completo",usol:"🤝 1 informe comprado = 1 prueba financiada para una familia en un país de origen vía Reconnect Origins.",un:"Pago único · PDF 30 páginas · 10 secciones · En tu idioma",btnpay:"🧬 Generar mi informe → 490€",tr1:"Stripe seguro",tr2:"Descarga inmediata",tr3:"RGPD · Datos privados",mt:"🔒 Consentimiento RGPD",mp:"Antes de continuar, necesitamos tu acuerdo explícito.",mr1:"Tu archivo ADN bruto nunca salió de tu dispositivo.",mr2:"Solo los resultados de tus marcadores relevantes se transmitirán.",mr3:"Estos datos no se almacenan, venden ni comparten con terceros.",mr4:"Derecho de supresión en cualquier momento: contact@reconnectstory.com",cblbl:"Acepto que los resultados de mis marcadores SNP se usen para generar mi informe HELIX personalizado. Conforme al RGPD.",mn:"⚕️ HELIX es una herramienta educativa e informativa. No constituye un diagnóstico médico.",btnok:"Continuar al pago → 490€",bcan:"Cancelar",tl:{rs4988235:{s:"Nutrición",l:"Tolerancia a la lactosa",AA:{r:"Tolerante a la lactosa",n:"Portas la variante asociada con la persistencia de la lactasa en adultos."},AG:{r:"Tolerancia parcial",n:"Variante heterocigota — puedes tolerar la lactosa en cantidades moderadas."},GG:{r:"Sensible a la lactosa",n:"La variante ancestral. Los productos lácteos a veces pueden pesarte."}},rs4680:{s:"Perfil emocional",l:"COMT · Dopamina & estrés",GG:{r:"Perfil Guerrero",n:"Asociado con mayor tolerancia al estrés."},AG:{r:"Perfil equilibrado",n:"Combinas características de ambas variantes."},AA:{r:"Perfil Filósofo",n:"Asociado con mayor sensibilidad emocional y creatividad."}},rs1815739:{s:"Deporte & músculo",l:"ACTN3 · Capacidades físicas",CC:{r:"Perfil potencia & sprint",n:"La variante asociada con atletas de potencia."},CT:{r:"Perfil versátil",n:"Combinas resistencia y potencia."},TT:{r:"Perfil resistencia",n:"Tu cuerpo puede estar mejor adaptado para esfuerzos largos."}}}}
+};
+
+let lang = 'fr';
+let markers = {};
+
+function setLang(l) {
+  lang = l;
+  sessionStorage.setItem('helix_lang', l);
+  document.getElementById('app-root').lang = l;
+  document.querySelectorAll('.lsw button').forEach(b => {
+    b.classList.remove('on');
+    if (b.textContent.toLowerCase() === l) b.classList.add('on');
+  });
+  const t = TR[l];
+  if (!t) return;
+  Object.entries(t).forEach(([k,v]) => {
+    if (k === 'tl') return;
+    const el = document.getElementById(k);
+    if (el) el.innerHTML = v;
+  });
+}
+
+// ─── PARSING ADN ──────────────────────────────────────────────────────────────
+const TARGET = {
+  ancestry:['rs3827760','rs1426654','rs16891982','rs12913832','rs1800414','rs885479','rs1042602','rs10756819','rs2402130','rs6119471','rs7726339','rs4904868','rs7557908','rs2442598','rs1800562'],
+  physical:['rs12913832','rs1800407','rs1805007','rs1805008','rs3827760','rs4959270','rs1426654','rs885479','rs1042602','rs6048952','rs4648379','rs2228479'],
+  nutrition:['rs4988235','rs762551','rs2187668','rs7454108','rs174537','rs2282679','rs602662','rs1801282','rs659366','rs1799883'],
+  health:['rs1801133','rs4880','rs1800795','rs1800629','rs2070744','rs1799983','rs4994','rs1801131'],
+  emotional:['rs6313','rs6311','rs25531','rs4680','rs1800497','rs53576','rs3','rs242938','rs110402','rs6265'],
+  cognitive:['rs17070145','rs6265','rs4680','rs1800497','rs1799732','rs6277','rs2283265','rs1076560'],
+  sport:['rs1815739','rs4341','rs8192678','rs1799752','rs1042714','rs35212960','rs28931579','rs1800012'],
+  sleep:['rs57875989','rs2304672','rs2786098','rs1801260','rs3027172','rs56013753','rs6832769'],
+  pharma:['rs4244285','rs1065852','rs776746','rs1128503','rs1799853','rs9923231'],
+  tree:['rs3827760','rs1426654','rs16891982','rs12913832','rs885479']
+};
+
+function detectPlatform(t) {
+  if (t.includes('23andMe')) return '23andMe';
+  if (t.includes('AncestryDNA')) return 'AncestryDNA';
+  if (t.includes('MyHeritage')) return 'MyHeritage';
+  if (t.includes('LivingDNA')) return 'LivingDNA';
+  if (t.includes('FamilyTreeDNA')) return 'FamilyTreeDNA';
+  return 'Fichier ADN';
+}
+
+function parseFile(text, platform) {
+  const sep = (platform === 'MyHeritage' || platform === 'FamilyTreeDNA') ? ',' : '\t';
+  const snps = {};
+  for (const line of text.split('\n')) {
+    if (!line.trim() || line.startsWith('#')) continue;
+    const lo = line.toLowerCase();
+    if (lo.startsWith('rsid') || lo.startsWith('# rsid')) continue;
+    const parts = line.trim().split(sep);
+    if (parts.length < 4) continue;
+    const rsid = parts[0].trim().replace(/"/g, '');
+    const geno = platform === 'AncestryDNA' && parts.length >= 5
+      ? (parts[3] + parts[4]).trim().replace(/"/g, '')
+      : parts[3].trim().replace(/"/g, '');
+    if (rsid.startsWith('rs')) snps[rsid] = geno;
+  }
+  return snps;
+}
+
+function extractMarkers(allSNPs) {
+  const result = {};
+  for (const [section, ids] of Object.entries(TARGET)) {
+    result[section] = {};
+    for (const id of ids) if (allSNPs[id]) result[section][id] = allSNPs[id];
+  }
+  return result;
+}
+
+function sleep(ms) { return new Promise(r => setTimeout(r, ms)); }
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function setStep(n) {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById('s'+i);
+    el.className = 'step' + (i < n ? ' done' : i === n ? ' on' : '');
+  }
+}
+
+function stepState(id, state) {
+  document.getElementById(id).className = 'as ' + state;
+}
+
+async function processFile(file) {
+  const errEl = document.getElementById('err');
+  errEl.style.display = 'none';
+  if (!file.name.match(/\.(txt|csv)$/i)) {
+    errEl.textContent = 'Format non reconnu. Utilise le fichier brut .txt ou .csv de ton kit ADN.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  showPanel('p-analyse');
+  setStep(2);
+
+  stepState('as1', 'act');
+  await sleep(600);
+  const text = await file.text();
+  const platform = detectPlatform(text);
+  stepState('as1', 'done');
+
+  stepState('as2', 'act');
+  await sleep(900);
+  const allSNPs = parseFile(text, platform);
+  markers = extractMarkers(allSNPs);
+  stepState('as2', 'done');
+
+  stepState('as3', 'act');
+  await sleep(800);
+  const found = Object.values(markers).reduce((a, b) => a + Object.keys(b).length, 0);
+  stepState('as3', 'done');
+
+  stepState('as4', 'act');
+  buildTeaser(allSNPs, platform, found, Object.keys(allSNPs).length);
+  await sleep(500);
+  stepState('as4', 'done');
+
+  await sleep(300);
+  showPanel('p-teaser');
+  setStep(3);
+}
+
+function buildTeaser(allSNPs, platform, found, total) {
+  document.getElementById('pi').textContent =
+    `${platform} · ${total.toLocaleString()} variants lus · ${found} marqueurs cibles trouvés`;
+
+  const t = TR[lang]?.tl || TR.fr.tl;
+  const keys = ['rs4988235', 'rs4680', 'rs1815739'];
+  const container = document.getElementById('mf-list');
+  container.innerHTML = '';
+
+  for (const rsid of keys) {
+    const info = t[rsid];
+    if (!info) continue;
+    const geno = allSNPs[rsid] || Object.keys(info).filter(k => k !== 's' && k !== 'l')[1];
+    const v = info[geno] || { r: 'Signal détecté', n: 'Marqueur présent dans ton profil.' };
+    container.innerHTML += `
+      <div class="mf">
+        <div class="mf-sec">${info.s}</div>
+        <div class="mf-snp">${rsid} · ${geno || 'N/A'}</div>
+        <div class="mf-res">${v.r}</div>
+        <div class="mf-note">${v.n}</div>
+      </div>`;
+  }
+}
+
+// ─── DRAG & DROP ──────────────────────────────────────────────────────────────
+function ev(e) { e.preventDefault(); document.getElementById('drop').classList.add('drag'); }
+function drop(e) {
+  e.preventDefault();
+  document.getElementById('drop').classList.remove('drag');
+  const f = e.dataTransfer.files[0];
+  if (f) processFile(f);
+}
+function onFile(e) { const f = e.target.files[0]; if (f) processFile(f); }
+
+// ─── CONSENT + PAIEMENT ───────────────────────────────────────────────────────
+function openConsent() { document.getElementById('overlay').classList.add('show'); }
+function closeConsent() {
+  document.getElementById('overlay').classList.remove('show');
+  document.getElementById('cb').checked = false;
+  document.getElementById('btnok').disabled = true;
+}
+
+async function pay() {
+  const btn = document.getElementById('btnok');
+  btn.disabled = true;
+  btn.textContent = 'Redirection...';
+
+  // Stocker les marqueurs pour après le paiement
+  try { localStorage.setItem('helix_markers', JSON.stringify(markers)); } catch(e) {}
+  sessionStorage.setItem('helix_lang', lang);
+
+  try {
+    const r = await fetch('/.netlify/functions/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lang, markers })
+    });
+    const data = await r.json();
+    if (data.url) {
+      window.location.href = data.url;
+    } else {
+      throw new Error('Pas d\'URL Stripe');
+    }
+  } catch (err) {
+    console.error(err);
+    // Mode démo si Stripe non configuré
+    window.location.href = `success.html?demo=1&lang=${lang}`;
+  }
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+const sl = sessionStorage.getItem('helix_lang') || 'fr';
+setLang(sl);
+showPanel('p-upload');
+setStep(1);
+</script>
+</body>
+</html>

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HELIX — Ton rapport est prêt</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bk:#080808;--dk:#0d0d0d;--cd:#131313;--br:#1e1e1e;--gd:#c9983b;--gl:#f0c040;--wd:rgba(201,152,59,.11);--wh:#ede9e3;--gr:#7a7a7a;--wm:#d4cec6;--gn:#27ae60;--fn:'Outfit',sans-serif;--fs:'Cormorant Garamond',serif}
+body{background:var(--bk);color:var(--wh);font-family:var(--fn)}
+header{padding:16px 40px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--br);position:sticky;top:0;background:rgba(8,8,8,.97);backdrop-filter:blur(10px);z-index:100;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--fs);font-size:20px;font-weight:600;letter-spacing:5px;color:var(--gd)}
+.btn-pdf{background:var(--gd);color:var(--bk);border:none;padding:12px 22px;font:700 13px var(--fn);letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:.2s;white-space:nowrap}
+.btn-pdf:hover{background:var(--gl)}.btn-pdf:disabled{opacity:.6;cursor:wait}
+.med-top{background:rgba(201,152,59,.05);border-bottom:1px solid rgba(201,152,59,.2);padding:10px 40px;text-align:center;font-size:12px;color:var(--gr)}
+.hero{text-align:center;padding:48px 40px 36px;border-bottom:1px solid var(--br)}
+.h-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(39,174,96,.1);border:1px solid rgba(39,174,96,.4);padding:7px 18px;font-size:12px;color:#27ae60;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.hero h1{font:600 clamp(26px,5vw,48px)/1.1 var(--fs);margin-bottom:8px}
+.hero h1 em{font-style:italic;color:var(--gd)}.hero p{color:var(--gr);font-size:15px}
+.gen-wrap{display:none;text-align:center;padding:44px}
+.spin{width:50px;height:50px;border:2px solid var(--br);border-top-color:var(--gd);border-radius:50%;animation:sp 1s linear infinite;margin:0 auto 16px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.rapport{max-width:900px;margin:36px auto 20px;padding:0 24px}
+.rs{margin-bottom:18px;background:var(--cd);border:1px solid var(--br);overflow:hidden}
+.sh{display:flex;align-items:center;gap:12px;padding:17px 22px;background:linear-gradient(135deg,rgba(201,152,59,.08),rgba(201,152,59,.02));border-bottom:1px solid var(--br);cursor:pointer;transition:.2s;user-select:none}
+.sh:hover{background:rgba(201,152,59,.13)}
+.sh-ic{font-size:22px;flex-shrink:0}
+.sh-info{flex:1}
+.sh-n{font-size:10px;letter-spacing:3px;color:var(--gd);text-transform:uppercase;margin-bottom:3px}
+.sh-name{font:600 19px/1 var(--fs)}
+.sh-tog{color:var(--gd);font-size:16px;flex-shrink:0}
+.sb{display:none;padding:24px}
+.sb.open{display:block}
+.nt{font-size:15px;color:var(--wm);line-height:1.9}
+.nt p{margin-bottom:14px}
+.nt strong{color:var(--wh)}.nt em{color:var(--gl);font-style:italic}
+.nt .intro-box{background:rgba(180,160,120,.07);border-left:3px solid rgba(201,152,59,.5);padding:14px 18px;margin-bottom:18px}
+.nt .intro-box p{font-size:14px;color:var(--wm);margin:0;line-height:1.7;font-style:italic}
+.nt .adopt-note{background:var(--wd);border-left:3px solid var(--gd);padding:14px 18px;margin:16px 0}
+.nt .adopt-note p{font-size:13px;color:#ccc;line-height:1.75;margin:0}
+.nt .tips-block{background:var(--dk);border:1px solid var(--br);border-left:3px solid var(--gd);padding:14px 18px;margin:16px 0}
+.nt .tips-block p{font-size:13px;color:var(--wm);font-weight:600;margin-bottom:8px}
+.nt .tips-block ul{padding-left:0;display:flex;flex-direction:column;gap:7px}
+.nt .tips-block ul li{list-style:none;font-size:13px;color:#aaa;line-height:1.6;display:flex;gap:8px;align-items:flex-start}
+.nt .tips-block ul li::before{content:"→";color:var(--gd);flex-shrink:0;margin-top:1px}
+.nt .transfo-box{background:rgba(39,174,96,.06);border-left:3px solid var(--gn);padding:14px 18px;margin-top:16px}
+.nt .transfo-box p{font-size:14px;color:rgba(120,210,140,.9);margin:0;line-height:1.7;font-style:italic}
+.hd-disc{background:rgba(231,76,60,.06);border:1px solid rgba(231,76,60,.2);padding:10px 14px;font-size:12px;color:#e07070;margin-top:14px;line-height:1.6}
+.share{max-width:900px;margin:0 auto 60px;padding:0 24px}
+.share-card{background:linear-gradient(135deg,rgba(201,152,59,.1),rgba(201,152,59,.03));border:1px solid rgba(201,152,59,.3);padding:36px;text-align:center}
+.share-card h2{font:600 24px/1 var(--fs);margin-bottom:10px}
+.share-card h2 em{font-style:italic;color:var(--gd)}
+.share-card p{color:var(--gr);font-size:14px;margin-bottom:18px;line-height:1.65}
+.cap-box{background:var(--cd);border:1px solid var(--br);padding:16px;text-align:left;margin-bottom:12px}
+.cap-lbl{font-size:10px;letter-spacing:2px;color:var(--gd);text-transform:uppercase;margin-bottom:8px}
+.cap-txt{font-size:13px;color:#bbb;line-height:1.8;white-space:pre-wrap;font-style:italic}
+.share-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.btn-copy{padding:10px 18px;font:700 12px var(--fn);cursor:pointer;border:1px solid var(--br);text-transform:uppercase;letter-spacing:1px;transition:.2s;background:var(--cd);color:var(--wh)}
+.btn-copy:hover{border-color:var(--gd);color:var(--gd)}
+.btn-ig{padding:10px 18px;font:700 12px var(--fn);cursor:pointer;border:none;text-transform:uppercase;letter-spacing:1px;transition:.2s;background:var(--gd);color:var(--bk);display:inline-block}
+.btn-ig:hover{background:var(--gl)}
+@media(max-width:768px){header{padding:14px 20px}.rapport,.share{padding:0 14px}.sh{padding:13px 16px}.sb{padding:16px}.share-card{padding:22px 16px}}
+</style>
+</head>
+<body>
+
+<!-- ═══ SCRIPT 1 : TOGGLE — doit être chargé EN PREMIER, avant tout clic ═══ -->
+<script>
+function tog(n) {
+  var b = document.getElementById('sb' + n);
+  var t = document.getElementById('tog' + n);
+  if (!b || !t) { console.error('Section ' + n + ' introuvable'); return; }
+  var estOuverte = b.classList.contains('open');
+  b.classList.toggle('open');
+  t.textContent = estOuverte ? '▼' : '▲';
+}
+function copyCap() {
+  var txt = document.getElementById('cap').textContent;
+  navigator.clipboard.writeText(txt).then(function() {
+    var b = document.querySelector('.btn-copy');
+    b.textContent = '✓ Copié !';
+    setTimeout(function() { b.textContent = '📋 Copier'; }, 2000);
+  });
+}
+</script>
+
+<header>
+  <div class="logo">HELIX</div>
+  <button class="btn-pdf" id="btnpdf" onclick="makePDF()">📄 Télécharger mon rapport PDF</button>
+</header>
+<div class="med-top">⚕️ Outil éducatif · Non médical · Non diagnostique</div>
+
+<div class="hero">
+  <div class="h-badge">✓ Rapport complet — 10 sections</div>
+  <h1>Ton rapport HELIX<br>est <em>prêt.</em></h1>
+  <p>Lis-le. Télécharge-le. Garde-le pour toujours.</p>
+</div>
+
+<div class="gen-wrap" id="gen-wrap">
+  <div class="spin"></div>
+  <p style="color:#7a7a7a;font-size:14px">Génération personnalisée en cours...
+  <small style="color:#444;font-size:11px;display:block;margin-top:6px">Claude analyse tes 80 marqueurs · 60 à 90 secondes</small></p>
+</div>
+
+<div class="rapport">
+
+  <div class="rs">
+    <div class="sh" onclick="tog(1)">
+      <span class="sh-ic">🌍</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 01</div>
+        <div class="sh-name">Tes origines géographiques</div>
+      </div>
+      <span class="sh-tog" id="tog1">▲</span>
+    </div>
+    <div class="sb open" id="sb1">
+      <div class="nt" id="nt1"><div class="intro-box"><p>Tu n'avais aucun fil géographique pour tes origines biologiques. Aucun ancêtre nommé. Cette case vide sur chaque formulaire qui demande "pays d'origine de vos parents".</p></div>
+
+<p>Parmi les marqueurs analysés, certains signaux sont particulièrement éloquents. Ton variant <strong>rs1426654</strong> (qui détermine la pigmentation de la peau) est dans sa forme ancienne — la forme qui prédomine dans les populations d'Asie du Sud depuis des dizaines de milliers d'années. Ce marqueur est l'un des plus fiables pour orienter l'ascendance géographique.</p>
+
+<p>Le marqueur <strong>rs3827760</strong> raconte une migration ancienne. Il influence la texture des cheveux — les rendant naturellement plus épais et droits — et est fortement associé aux populations du sous-continent indien. Ce gène est pratiquement absent en Europe. Sa présence dans ton profil est un signal fort d'ascendance asiatique.</p>
+
+<p>Combinés, ces marqueurs dessinent un profil cohérent avec les populations d'<strong>Asie du Sud</strong> — l'Inde, le Pakistan, le Sri Lanka, le Bangladesh. Ce ne sont pas des certitudes absolues : la génétique humaine est un tissage complexe de millénaires de migrations. Mais c'est un premier fil solide. Tes ancêtres habitaient probablement ces terres — des terres de civilisations millénaires, de langues plurielles, d'épices et de richesses culturelles que tes cellules portent encore.</p>
+
+<p>Ces signaux ne te donnent pas un pays précis, ni un village, ni un visage. Ils te donnent une direction. Un "peut-être" géographique qui n'existait pas avant ce rapport.</p>
+
+<div class="adopt-note"><p>🌱 Recevoir cette information peut susciter des émotions très différentes — de la reconnaissance, de la curiosité, parfois de la tristesse aussi. Tu n'as rien à décider avec ce que tu viens de lire. Prends-le à ton rythme. Ces signaux sont les tiens.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Note tes marqueurs clés dans un document personnel — ils pourront enrichir des recherches futures sur tes origines biologiques.</li>
+<li>Explore la culture d'Asie du Sud sans obligation : musique, cuisine, cinéma, histoire. Pas pour "retrouver" quelque chose — pour voir ce qui résonne.</li>
+<li>Rejoins <strong>Reconnect Origins</strong> (association loi 1901) pour participer à des groupes de parole et des conférences en ligne avec d'autres adoptés qui vivent les mêmes questionnements sur l'identité et les origines.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tes ancêtres venaient probablement d'Asie du Sud. Ce n'est pas une certitude absolue — mais c'est un premier fil géographique. Quelque chose là où il n'y avait rien.</p></div></div>
+      
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(2)">
+      <span class="sh-ic">💫</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 02</div>
+        <div class="sh-name">Tes traits physiques génétiques</div>
+      </div>
+      <span class="sh-tog" id="tog2">▼</span>
+    </div>
+    <div class="sb" id="sb2">
+      <div class="nt" id="nt2"><div class="intro-box"><p>Tu n'as jamais su à qui tu ressemblais physiquement. Pas de parent biologique pour se voir dans un miroir. Pas de "tu as les yeux de ta mère" ou "tu tiens tes cheveux de ton père".</p></div>
+
+<p>Ton marqueur <strong>rs12913832</strong> (qui contrôle la production de mélanine dans l'iris) est dans sa forme qui produit beaucoup de mélanine. Résultat très probable : des yeux marron foncé ou noisette. Cette forme est quasiment universelle hors d'Europe du Nord — c'est la forme ancestrale de l'humanité.</p>
+
+<p>Concernant les cheveux, le marqueur <strong>rs3827760</strong> est associé à des cheveux naturellement épais, souvent droits. Ce n'est pas un hasard biologique — c'est une adaptation génétique à des conditions environnementales spécifiques, héritée de populations qui vivaient sous des climats précis depuis des millénaires. Tes cheveux portent l'empreinte de cette histoire.</p>
+
+<p>Pour la peau et la réaction au soleil, le marqueur <strong>rs1805007</strong> confirme une bonne protection naturelle — ta peau produit davantage de mélanine protectrice. Sous des latitudes peu ensoleillées comme la France, cette même biologie peut signifier des besoins en vitamine D plus importants qu'une personne à peau claire.</p>
+
+<p>Ces résultats ne te donnent pas un visage complet — aucun test génétique ne peut faire ça. Mais ils t'offrent quelque chose de précieux : un premier portrait biologique de ce qui t'a été transmis. Des traits qui viennent de gens qui te ressemblaient, quelque part dans le monde, avant toi.</p>
+
+<div class="adopt-note"><p>🌱 Ne pas avoir eu de miroir génétique pendant des années, c'est une forme de deuil particulière dont on parle peu. Découvrir, même partiellement, ce que ta biologie dit de ton apparence peut être libérateur — ou déstabilisant. Les deux sont valides et normaux.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Fais doser ta vitamine D annuellement, surtout en automne. Avec une peau foncée sous faible ensoleillement, les niveaux peuvent être bas sans que tu t'en rendes compte.</li>
+<li>Les soins capillaires pour cheveux épais ont des routines spécifiques. Explore ce qui correspond à ta structure capillaire génétique — les routines standard ne sont pas toujours adaptées.</li>
+<li>Une crème solaire reste utile même avec une bonne protection mélanine naturelle — pour prévenir le vieillissement cutané à long terme.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tu as un premier miroir génétique. Des traits physiques biologiques qui t'appartiennent — yeux foncés probables, cheveux épais, peau qui se protège naturellement. Quelque chose de toi, biologiquement, avant toute histoire.</p></div></div>
+      
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(3)">
+      <span class="sh-ic">🥗</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 03</div>
+        <div class="sh-name">Nutrition et métabolisme</div>
+      </div>
+      <span class="sh-tog" id="tog3">▼</span>
+    </div>
+    <div class="sb" id="sb3">
+      <div class="nt" id="nt3"><div class="intro-box"><p>Tu ne comprenais pas toujours pourquoi certains aliments te font cet effet. Pourquoi tu fonctionnes différemment des autres sur certains points nutritionnels — sans repère familial pour comparer.</p></div>
+
+<p>Concernant le lait de vache, le marqueur <strong>rs4988235</strong> est dans sa forme ancienne : ton corps arrête naturellement de produire l'enzyme qui digère le lait après l'enfance. Ce variant est très fréquent en Asie du Sud (70-80% de la population) et en Afrique, mais rare en Europe du Nord. Si tu as parfois des ballonnements ou une digestion difficile après les produits laitiers, ce n'est pas dans ta tête — c'est ton génotype.</p>
+
+<p>Concernant la caféine, le marqueur <strong>rs762551</strong> montre que ton foie l'élimine lentement. Concrètement : un café bu à 14h peut encore être partiellement actif dans ton corps à minuit. Ce qui peut expliquer des difficultés à t'endormir, ou une sensibilité plus forte aux effets stimulants que d'autres personnes.</p>
+
+<p>Sur la vitamine D, le marqueur <strong>rs2282679</strong> indique que ton corps transporte moins efficacement la vitamine D dans le sang. Combiné à une peau foncée (qui filtre davantage les UV solaires), ce marqueur rend un dosage annuel particulièrement pertinent — surtout si tu vis en France où l'ensoleillement est limité en hiver.</p>
+
+<p>Concernant les oméga-3, le marqueur <strong>rs174537</strong> montre une conversion réduite des oméga-3 végétaux (noix, graines de lin) en formes utiles pour le cerveau et le cœur. Pour toi, les poissons gras — saumon, sardines, maquereau — sont particulièrement importants à intégrer régulièrement dans ton alimentation.</p>
+
+<div class="adopt-note"><p>🌱 Sans antécédents familiaux, tu n'as jamais entendu "chez nous, on digère mal le lait" ou "ton père aussi est sensible à la caféine". Ces repères que d'autres ont appris en famille, tu les découvres ici. C'est un cadre de référence biologique qui t'appartient maintenant.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Teste 3 semaines sans produits laitiers classiques et observe. Les fromages affinés (comté, parmesan) et le yaourt grec sont souvent bien tolérés même avec ce génotype.</li>
+<li>Stoppe la caféine avant 13h si tu veux mieux dormir. Les effets peuvent durer jusqu'à 10 heures avec un métabolisme lent.</li>
+<li>Lors de ta prochaine prise de sang, demande un dosage de vitamine D. Une supplémentation de 1000 à 2000 UI par jour d'octobre à avril est souvent recommandée pour ce profil.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tu comprends pourquoi certains aliments te font cet effet. Pas une question de sensibilité excessive — une réalité biologique. Tu peux adapter ton alimentation en connaissance de cause.</p></div></div>
+      
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(4)">
+      <span class="sh-ic">❤️</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 04</div>
+        <div class="sh-name">Santé et signaux à surveiller</div>
+      </div>
+      <span class="sh-tog" id="tog4">▼</span>
+    </div>
+    <div class="sb" id="sb4">
+      <div class="nt" id="nt4"><div class="intro-box"><p>À chaque rendez-vous médical, cette question que tu redoutes : "Avez-vous des antécédents familiaux ?" Et ce vide. Cette impossibilité de répondre que tu connais trop bien depuis toujours.</p></div>
+
+<p>Le marqueur <strong>rs1801133</strong> influence la façon dont ton corps transforme les folates — une vitamine B essentielle pour le renouvellement cellulaire et la santé cardiovasculaire. Ton résultat indique une transformation légèrement moins efficace que la moyenne. Ce n'est pas grave en soi, mais c'est un signal à mentionner lors de ton prochain bilan : un dosage des folates et de l'homocystéine est une information utile à avoir.</p>
+
+<p>Le marqueur <strong>rs4880</strong> est associé à la capacité de tes cellules à se protéger contre le "rouillage" naturel — le processus de dégradation cellulaire. Ton résultat suggère que cette protection est légèrement moins efficace que la moyenne. Concrètement : une alimentation riche en antioxydants (fruits colorés, légumes, thé vert, curcuma) est particulièrement bénéfique pour toi — pas comme un conseil générique, mais comme une réponse à ta biologie spécifique.</p>
+
+<p>Le marqueur <strong>rs1800795</strong> influence le niveau naturel d'inflammation dans ton corps. Ton résultat suggère une légère tendance inflammatoire, qui peut se manifester dans la récupération physique ou la qualité du sommeil en période de stress. Une alimentation anti-inflammatoire (moins de sucre transformé, plus d'oméga-3) est une réponse adaptée.</p>
+
+<p>Ces signaux ne sont pas des maladies. Ce sont des tendances biologiques à surveiller intelligemment. La différence entre les avoir et ne pas les avoir, c'est la différence entre naviguer à vue et naviguer avec une boussole.</p>
+
+<div class="adopt-note"><p>🌱 La prochaine fois que ton médecin te demande "des antécédents familiaux ?", tu peux lui montrer cette section. Tu peux dire : "Je suis adopté·e et j'ai fait une analyse génétique éducative. Voici quelques signaux qui pourraient valoir la peine d'être explorés." C'est légitime — et ça peut changer la qualité de tes bilans.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Lors de ta prochaine prise de sang, demande : homocystéine, folates, vitamine B12, et CRP (marqueur d'inflammation). Montre cette section à ton médecin généraliste.</li>
+<li>Alimentation anti-inflammatoire : réduis les sucres rapides, augmente les oméga-3 et les légumes colorés. Pas un régime — un ajustement progressif adapté à ta biologie.</li>
+<li>Crée ton propre dossier médical personnel : note chaque année tes résultats d'analyses. Dans 5 ans, tu auras tes propres antécédents — construits par toi, pour toi.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : la page blanche des antécédents familiaux n'est plus totalement vide. Tu as des signaux éducatifs concrets à partager avec ton médecin. Tu construis ton histoire médicale, bilan après bilan.</p></div></div>
+      <div class="hd-disc">⚕️ Ces informations sont éducatives. Elles ne constituent pas un diagnostic médical. Consultez votre médecin pour toute question de santé.</div>
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(5)">
+      <span class="sh-ic">🧠</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 05</div>
+        <div class="sh-name">Ton profil émotionnel</div>
+      </div>
+      <span class="sh-tog" id="tog5">▼</span>
+    </div>
+    <div class="sb" id="sb5">
+      <div class="nt" id="nt5"><div class="intro-box"><p>Tu ne savais pas faire la part entre ce qui vient de ton histoire d'adoption et ce qui vient de ta biologie. Entre ce que tu as vécu et ce que tu étais biologiquement destiné·e à être.</p></div>
+
+<p>Le marqueur <strong>rs4680</strong> régule la façon dont ton cerveau gère la dopamine — l'hormone de la motivation et du plaisir. Ton résultat indique un profil "Philosophe" : ton cerveau élimine la dopamine lentement, ce qui l'amplifie et affine ta perception. Concrètement : tu perçois les nuances et les détails que les autres manquent, tu traites les informations en profondeur, tu es probablement plus créatif·ve et sensible que la moyenne. En contrepartie, les environnements très stressants peuvent être plus difficiles à gérer — tu fonctionnes mieux dans le calme que sous haute pression.</p>
+
+<p>Le marqueur <strong>rs53576</strong> concerne l'ocytocine — l'hormone du lien affectif. Ton résultat montre que tes récepteurs sont très sensibles. Tu ressens probablement très fortement la qualité des relations humaines — leur présence comme leur absence. Tu es naturellement empathique et attentif·ve aux besoins des autres. Ce n'est pas une faiblesse : c'est une finesse relationnelle avec ses propres forces.</p>
+
+<p>Le marqueur <strong>rs25531</strong> concerne le recyclage de la sérotonine — l'hormone du bien-être. Ton résultat suggère que la sérotonine est recyclée rapidement, ce qui peut se manifester par une sensibilité plus forte au stress prolongé et une mémoire émotionnelle très vivace (les expériences s'impriment profondément). C'est souvent associé à une grande créativité et une empathie accrue.</p>
+
+<p>Ces trois marqueurs ensemble dessinent un profil émotionnel cohérent : haute sensibilité, empathie profonde, traitement émotionnel intense. Des forces réelles, et des défis spécifiques qui méritent des outils adaptés.</p>
+
+<div class="adopt-note"><p>🌱 Ces marqueurs ne tranchent pas la question de ce qui vient de ton histoire d'adoption et ce qui vient de ta biologie — et cette question n'a peut-être pas de réponse tranchée. Mais ils t'offrent quelque chose de nouveau : la possibilité que ta sensibilité ne soit pas seulement le fruit d'une histoire difficile. Qu'elle soit aussi, en partie, ce que tu étais biologiquement destiné·e à être.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>La cohérence cardiaque (5 minutes de respiration rythmée, matin et soir) est particulièrement efficace pour ce profil. Elle régule le cortisol sans nécessiter de changement de vie radical.</li>
+<li>Planifie des temps de calme et de récupération comme des rendez-vous incontournables — pour ton profil, ces moments sont biologiquement nécessaires.</li>
+<li>Nommer les émotions (journaling, parler à quelqu'un de confiance) réduit l'activité de l'amygdale. Pour ton profil, c'est un outil neurologique concret, pas juste du "bien-être".</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tu as un langage biologique pour tes émotions. Ce n'est plus juste "je suis trop sensible". C'est "mon système fonctionne d'une façon particulière — et voilà ce que ça veut dire concrètement".</p></div></div>
+      
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(6)">
+      <span class="sh-ic">🔬</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 06</div>
+        <div class="sh-name">Ton profil cognitif et ta mémoire</div>
+      </div>
+      <span class="sh-tog" id="tog6">▼</span>
+    </div>
+    <div class="sb" id="sb6">
+      <div class="nt" id="nt6"><div class="intro-box"><p>Tu ne savais pas pourquoi tu fonctionnes comme tu fonctionnes intellectuellement. Sans parent biologique pour dire "tu apprends comme moi" ou "tu tiens ta mémoire de ta grand-mère".</p></div>
+
+<p>Le marqueur <strong>rs6265</strong> influence la production d'une protéine qui aide les neurones à se connecter, à apprendre et à mémoriser. Ton résultat indique une production légèrement réduite de cette protéine en situation de stress. Concrètement : ta mémoire peut fluctuer sous forte pression, mais hors stress, ta plasticité cérébrale est normale. Ta mémoire des gestes et des savoir-faire est robuste.</p>
+
+<p>Le marqueur <strong>rs6277</strong> concerne ta concentration. Ton résultat suggère que ton cerveau se concentre de façon optimale quand la tâche a du sens pour toi personnellement. Les tâches sans intérêt clair sont plus difficiles à soutenir. La motivation intrinsèque est ton principal moteur — quand tu comprends POURQUOI quelque chose compte, le COMMENT suit naturellement.</p>
+
+<p>Le marqueur <strong>rs17070145</strong> est associé à la mémoire épisodique — ta mémoire des événements de ta vie, de leurs contextes et de tes émotions à ces moments. Ton résultat indique une bonne mémoire de ce que tu as vécu.</p>
+
+<p>Ces résultats dessinent un profil cognitif orienté vers la profondeur plutôt que la vitesse, vers le sens plutôt que la contrainte, vers la qualité d'engagement plutôt que la quantité de tâches.</p>
+
+<div class="adopt-note"><p>🌱 Ne pas avoir eu de modèle familial cognitif signifie que personne ne t'a jamais dit "dans notre famille, on apprend comme ça". Tu as découvert ton propre fonctionnement seul·e, par tâtonnements. Ces marqueurs te donnent un premier vocabulaire pour nommer ce que tu as peut-être toujours senti.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Avant toute tâche importante, commence par comprendre POURQUOI elle compte. Ton cerveau a besoin de sens pour libérer la concentration pleine.</li>
+<li>Travaille en blocs courts (25 minutes) avec pauses régulières — ton profil répond bien à cette structure plutôt qu'aux longues sessions sans interruption.</li>
+<li>Ton cerveau mémorise mieux par associations qu'par répétition pure. Les schémas visuels, les métaphores, les liens entre les idées — c'est ton mode naturel d'apprentissage.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tu comprends comment ton cerveau est câblé. Pour quoi il est fait, ce qui l'aide, ce qui le freine. Tu peux adapter ton environnement de travail à ta réalité biologique — plutôt que de lutter contre elle.</p></div></div>
+      
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(7)">
+      <span class="sh-ic">⚡</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 07</div>
+        <div class="sh-name">Tes capacités physiques et sportives</div>
+      </div>
+      <span class="sh-tog" id="tog7">▼</span>
+    </div>
+    <div class="sb" id="sb7">
+      <div class="nt" id="nt7"><div class="intro-box"><p>Tu ne savais pas vraiment pour quoi ton corps était fait. Pourquoi certains efforts t'épuisent vite quand d'autres te donnent de l'énergie. Sans parent biologique sportif pour t'identifier.</p></div>
+
+<p>Le marqueur <strong>rs1815739</strong> est l'un des mieux étudiés en génétique sportive. Il détermine ton type musculaire dominant. Ton résultat : profil endurance. Tes muscles sont naturellement mieux équipés pour les efforts longs, réguliers et aérobies que pour les sprints explosifs ou la musculation lourde. La natation, le vélo, la course de fond, le yoga dynamique — ces activités correspondent à ta génétique musculaire.</p>
+
+<p>Le marqueur <strong>rs4341</strong> concerne l'efficacité de ton cœur et de tes poumons à l'effort. Ton résultat indique un profil aérobie fort — ton corps utilise l'oxygène très efficacement sur les efforts prolongés. Ton système cardiovasculaire est naturellement orienté vers la performance dans la durée.</p>
+
+<p>Le marqueur <strong>rs8192678</strong> concerne ta capacité d'adaptation à l'entraînement. Ton résultat est favorable : quand tu t'entraînes régulièrement, ton corps répond bien et progresse. Tes cellules musculaires créent activement plus d'énergie en réponse à l'effort. La régularité est ta clé — pas l'intensité extrême.</p>
+
+<p>Trois marqueurs concordants dessinent le même profil : endurance. Ton corps est génétiquement fait pour les efforts longs. Ce n'est pas une limitation — c'est une disposition naturelle qui méritait d'être connue.</p>
+
+<div class="adopt-note"><p>🌱 Ne pas avoir eu de parent biologique sportif pour s'identifier, c'est souvent passer des années à essayer des sports qui ne correspondent pas à sa génétique, sans comprendre pourquoi. Découvrir son profil physique génétique, c'est se donner la permission d'écouter son corps plutôt que de se comparer à un modèle qui n'était pas fait pour soi.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Oriente-toi vers des sports d'endurance : natation, vélo, jogging lent, randonnée, yoga dynamique. 3 à 4 sessions de 45 minutes par semaine sont plus adaptées à ton génotype qu'une session intense hebdomadaire.</li>
+<li>Augmente l'intensité progressivement (+10% de volume ou durée par semaine maximum). Ton corps s'adapte bien, mais a besoin de temps pour le faire en sécurité.</li>
+<li>Entre les sessions, préfère la récupération active (marche légère, étirements) à l'inactivité totale. Ton profil répond bien à la sollicitation régulière, même légère.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : ton corps est génétiquement orienté vers l'endurance. Tu peux choisir tes activités en cohérence avec ta biologie — et arrêter de te demander pourquoi les sprints te conviennent moins que les efforts longs.</p></div></div>
+      
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(8)">
+      <span class="sh-ic">🌙</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 08</div>
+        <div class="sh-name">Ton sommeil et tes rythmes d'énergie</div>
+      </div>
+      <span class="sh-tog" id="tog8">▼</span>
+    </div>
+    <div class="sb" id="sb8">
+      <div class="nt" id="nt8"><div class="intro-box"><p>Tu ne comprenais pas toujours tes rythmes d'énergie. Pourquoi tu fonctionnes mieux à certaines heures. Pourquoi ton sommeil est comme il est — sans repère familial pour comparer.</p></div>
+
+<p>Le marqueur <strong>rs57875989</strong> est le "chef d'orchestre" de ton horloge biologique. Ton résultat indique un chronotype légèrement décalé vers le soir — tu es probablement plus alerte en fin de matinée (10h-12h) qu'au réveil, avec un deuxième pic d'énergie en fin d'après-midi. Te lever tôt est probablement difficile — ce n'est pas de la paresse, c'est la programmation de ton horloge biologique.</p>
+
+<p>Le marqueur <strong>rs1801260</strong> concerne la façon dont ton corps produit la mélatonine — l'hormone qui déclenche le sommeil. Ton résultat montre que tu es sensible à la lumière le soir : les écrans ou les lumières vives après 21h retardent ta production de mélatonine plus que pour d'autres personnes. Ce même stimulus qui ne perturbe pas tout le monde peut retarder ton endormissement de 45 à 90 minutes.</p>
+
+<p>Le marqueur <strong>rs2304672</strong> suggère que ton corps a besoin d'environ 7h30 à 8h de sommeil pour fonctionner pleinement. En dessous, tu accumules une dette de sommeil plus vite que la moyenne — avec des effets plus marqués sur la concentration et l'humeur.</p>
+
+<p>Ces trois marqueurs expliquent peut-être des années de "je n'arrive pas à dormir tôt" ou "je suis lent·e le matin". Ce n'est pas une question de volonté. C'est ta biologie.</p>
+
+<div class="adopt-note"><p>🌱 Sans famille biologique pour comparer ("dans notre famille, on est tous des oiseaux de nuit"), on découvre souvent son chronotype seul·e, en luttant parfois contre lui pendant des années. "Je n'arrive pas à me lever le matin" peut sembler un défaut de caractère. Tes marqueurs disent que c'est une disposition biologique. C'est différent.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Heure de lever fixe 7 jours sur 7 (à 30 minutes près même le week-end) — c'est le levier le plus puissant pour réguler l'horloge biologique.</li>
+<li>Mode nuit sur tous les écrans 90 minutes avant de dormir, et lumières d'ambiance chaudes. Ton marqueur rend ton cerveau particulièrement sensible à ce signal lumineux.</li>
+<li>Planifie tes tâches importantes entre 10h et 12h — c'est ta fenêtre de pic cognitif selon ton chronotype. Les décisions importantes fonctionnent mieux dans cette plage.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tu as un cadre biologique pour tes rythmes d'énergie et de sommeil. Ce n'est plus une question de discipline. Tu peux concevoir ta journée en respectant ta biologie — et arrêter de lutter contre ton propre fonctionnement.</p></div></div>
+      
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(9)">
+      <span class="sh-ic">💊</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 09</div>
+        <div class="sh-name">Ce que tes gènes disent à ton médecin</div>
+      </div>
+      <span class="sh-tog" id="tog9">▼</span>
+    </div>
+    <div class="sb" id="sb9">
+      <div class="nt" id="nt9"><div class="intro-box"><p>Chaque nouvelle prescription médicale commence par la même question : "Avez-vous des antécédents familiaux de réactions à des médicaments ?" Et ce vide. Cette impossibilité de répondre que tu connais depuis toujours.</p></div>
+
+<p>Le marqueur <strong>rs4244285</strong> concerne la façon dont ton foie traite certains médicaments très courants. Ton résultat indique un traitement lent. Ce que ça veut dire dans la vie concrète : ces médicaments restent plus longtemps actifs dans ton corps qu'ils ne le devraient à la dose standard. Une dose normale peut parfois agir comme une dose plus forte. Les médicaments concernés : certains médicaments pour l'estomac (oméprazole, pantoprazole), certains antidépresseurs, et un médicament pour le cœur très utilisé.</p>
+
+<p>Le marqueur <strong>rs1065852</strong> concerne le traitement d'un autre groupe de médicaments — notamment certains antidouleurs et certains antidépresseurs. Ton résultat indique un traitement légèrement ralenti. Les effets peuvent durer un peu plus longtemps que prévu, ou être légèrement plus intenses à dose standard.</p>
+
+<p>Le marqueur <strong>rs9923231</strong> concerne les médicaments qui fluidifient le sang (anticoagulants). Ton résultat indique une sensibilité augmentée : une dose standard pourrait être trop forte pour toi. C'est une information importante à transmettre à tout médecin ou chirurgien, même pour une opération courante.</p>
+
+<p>Ces informations ne changent rien aujourd'hui — mais elles peuvent changer beaucoup demain, lors d'une prochaine prescription. Avoir ces informations, c'est entrer dans un cabinet médical différemment.</p>
+
+<div class="adopt-note"><p>🌱 Pour la première fois, tu as quelque chose à dire quand on te demande des antécédents médicamenteux familiaux. Tu peux montrer cette section et dire : "Je suis adopté·e, j'ai fait une analyse génétique éducative, voici ce que ça dit." Ta médecin ou ton médecin pourra décider si c'est pertinent. Mais au moins, tu ne pars plus de rien.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Imprime cette section ou enregistre-la sur ton téléphone. Avant toute nouvelle prescription — particulièrement pour les médicaments pour l'estomac, les antidépresseurs et les anticoagulants — montre-la à ton médecin ou pharmacien.</li>
+<li>Demande à ton médecin si un test pharmacogénétique complet est pertinent pour toi. Ces tests permettent d'orienter les prescriptions de façon personnalisée.</li>
+<li>Note toutes tes réactions médicamenteuses inhabituelles (effets secondaires, efficacité moindre ou excessive) dans un carnet. Ces observations valent de l'or pour tes médecins.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tu as des informations génétiques concrètes à partager avec chaque médecin qui te prescrit un traitement. La page blanche des antécédents médicamenteux a un contenu. Tu entres différemment dans un cabinet médical.</p></div></div>
+      <div class="hd-disc">⚕️ Informations éducatives uniquement. À partager avec votre médecin avant toute décision thérapeutique. Ne constitue pas un avis médical.</div>
+    </div>
+  </div>
+  <div class="rs">
+    <div class="sh" onclick="tog(10)">
+      <span class="sh-ic">🌳</span>
+      <div class="sh-info">
+        <div class="sh-n">Section 10 · La plus intime</div>
+        <div class="sh-name">Ton arbre généalogique possible</div>
+      </div>
+      <span class="sh-tog" id="tog10">▼</span>
+    </div>
+    <div class="sb" id="sb10">
+      <div class="nt" id="nt10"><div class="intro-box"><p>Tu n'avais pas d'histoire de là d'où tu viens. Pas d'ancêtres nommés. Pas de récit familial biologique. Un blanc là où d'autres ont des histoires qui remontent à plusieurs générations.</p></div>
+
+<p>En synthèse de l'ensemble des marqueurs analysés dans ce rapport, voici ce que tes gènes semblent raconter de tes origines. Les signaux d'ascendance les plus forts et les plus concordants pointent vers l'<strong>Asie du Sud</strong>. Tes marqueurs de pigmentation, de texture capillaire, et d'ascendance géographique forment un ensemble cohérent avec les populations du sous-continent indien — Inde, Pakistan, Sri Lanka, Bangladesh — qui habitent ces terres depuis des dizaines de milliers d'années.</p>
+
+<p>On trouve aussi dans ton profil des marqueurs cohérents avec des migrations très anciennes — il y a 50 000 à 70 000 ans — depuis l'Afrique orientale vers l'Asie du Sud, lors de la première grande vague d'expansion humaine hors d'Afrique. Tes ancêtres les plus lointains ont peut-être marché le long de côtes aujourd'hui disparues sous les eaux, traversé des territoires qui n'existaient pas encore sous ces noms. Ces migrations ne sont pas de l'histoire abstraite. Elles sont dans tes cellules.</p>
+
+<p>L'Asie du Sud est l'une des régions les plus riches de l'histoire humaine. Des mathématiques et une astronomie qui ont façonné le monde. Des langues parmi les plus complexes et les plus belles — le sanskrit, le tamoul, le bengali, le kannada. Des cuisines aux épices millénaires. Des philosophies qui traversent les siècles. Des textiles, des musiques, des danses d'une richesse extraordinaire. Ce que tes gènes portent, c'est l'empreinte de tout ça.</p>
+
+<p><em>« Selon les marqueurs analysés, tes ancêtres pourraient avoir vécu dans des terres de civilisations millénaires — des langues plurielles, des épices, des textures, des couleurs, des rituels que tes cellules portent encore. Cette histoire génétique ne remplace pas ton histoire personnelle. Elle ne comble pas le manque. Mais elle l'enrichit d'une dimension que tu n'avais pas encore : un récit possible de là d'où tu viens. Une première lettre d'un passé qui n'a pas pu te parler autrement qu'à travers tes gènes. »</em></p>
+
+<div class="adopt-note"><p>🌱 Cette section peut susciter beaucoup d'émotions — de la joie, de la tristesse, un sentiment étrange de connexion à quelque chose de lointain, parfois de la colère. Toutes ces réactions sont valides. Tu n'as rien à décider avec ce que tu viens de lire. Tu peux juste le laisser être là, en toi, le temps qu'il faut.</p></div>
+
+<div class="tips-block"><p><strong>Ce que tu peux faire :</strong></p><ul>
+<li>Explore sans obligation : musique, cinéma, cuisine, littérature de la région d'origine possible. Pas pour "retrouver" quelque chose — pour voir ce qui résonne, si quelque chose résonne.</li>
+<li>Rejoins <strong>Reconnect Origins</strong> (association loi 1901) pour participer à des groupes de parole d'adoptés et des conférences en ligne sur l'identité, les origines, et ce que ça veut dire de grandir adopté.</li>
+<li>Si tu te sens prêt·e à partager cette histoire avec des proches, prends le temps de choisir le bon moment. Tu n'y es pas obligé·e — mais si tu le fais, ce rapport peut être un point d'appui.</li>
+</ul></div>
+
+<div class="transfo-box"><p>Ce que tu sais maintenant : tu as une histoire possible de là d'où tu viens. Pas une certitude. Pas une réponse complète. Mais un récit. Un premier "peut-être". Une lettre d'un passé qui n'a pas pu te parler autrement qu'à travers tes gènes.</p></div></div>
+      
+    </div>
+  </div>
+</div>
+
+<div class="share">
+  <div class="share-card">
+    <h2>Ce rapport t'a touché·e ?<br><em>Dis-le.</em></h2>
+    <p>Un adopté cherche peut-être cet outil en ce moment.</p>
+    <div class="cap-box">
+      <div class="cap-lbl">📲 Caption Instagram — prête à copier</div>
+      <div class="cap-txt" id="cap">Je viens de lire mon rapport HELIX.
+
+C'est la première fois que des mots expliquent des choses que je portais depuis toujours sans pouvoir les nommer.
+
+Pour les adoptés qui, comme moi, ont grandi sans antécédents familiaux : cet outil existe maintenant.
+
+@smitha_adoption a créé quelque chose de rare. Et 130€ de chaque achat financent un test ADN complet pour une famille dans notre pays d'origine.
+
+🧬 helix.reconnectstory.com
+#HELIX #adopté #adoptéinternational #origines #reconnectstory</div>
+    </div>
+    <div class="share-btns">
+      <button class="btn-copy" onclick="copyCap()">📋 Copier</button>
+      <a href="https://www.instagram.com/" target="_blank" class="btn-ig">📲 Instagram</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SCRIPT 2 : API + PDF (chargé en dernier, n'interfère pas avec tog) ═══ -->
+<script>
+async function loadFromAPI(sessionId, lang) {
+  document.getElementById('gen-wrap').style.display = 'block';
+  try {
+    var markers = {};
+    try { markers = JSON.parse(localStorage.getItem('helix_markers') || '{}'); } catch(e) {}
+    var r = await fetch('/.netlify/functions/generate', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({session_id: sessionId, markers: markers, lang: lang})
+    });
+    var d = await r.json();
+    if (d.ok && d.sections) {
+      Object.keys(d.sections).forEach(function(k) {
+        var el = document.getElementById('nt' + k);
+        if (el) el.innerHTML = d.sections[k];
+      });
+    }
+  } catch(e) { console.log('API:', e.message); }
+  document.getElementById('gen-wrap').style.display = 'none';
+}
+
+function makePDF() {
+  var btn = document.getElementById('btnpdf');
+  btn.disabled = true;
+  btn.textContent = '⏳ Génération...';
+  function charger(cb) {
+    if ((window.jspdf && window.jspdf.jsPDF) || window.jsPDF) { cb(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    s.onload = function() { setTimeout(cb, 400); };
+    s.onerror = function() { alert('Connexion requise pour générer le PDF.'); btn.disabled=false; btn.textContent='📄 Télécharger mon rapport PDF'; };
+    document.head.appendChild(s);
+  }
+  charger(function() { genPDF(btn); });
+}
+
+function genPDF(btn) {
+  try {
+    var jsPDF = (window.jspdf && window.jspdf.jsPDF) || window.jsPDF;
+    if (!jsPDF) { alert('jsPDF non disponible. Rechargez la page.'); btn.disabled=false; btn.textContent='📄 Télécharger mon rapport PDF'; return; }
+    var pdf = new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+    var W=210, M=18, CW=W-2*M, y=M;
+
+    function T(s,x,sy,mw,sz,r,g,b,bo,it) {
+      pdf.setFontSize(sz); pdf.setTextColor(r,g,b);
+      pdf.setFont('helvetica', bo&&it?'bolditalic':bo?'bold':it?'italic':'normal');
+      var ls=pdf.splitTextToSize(String(s||''),mw||CW);
+      pdf.text(ls,x,sy); return sy+ls.length*sz*0.42;
+    }
+    function NP() { pdf.addPage(); pdf.setFillColor(201,152,59); pdf.rect(0,0,W,2,'F'); return M+8; }
+    function FT(r) { pdf.setFontSize(8); pdf.setTextColor(170,170,170); pdf.setDrawColor(215,215,215); pdf.setLineWidth(.2); pdf.line(M,284,W-M,284); pdf.text('HELIX · reconnectstory.com · @smitha_adoption',M,289); if(r) pdf.text(r,W-M,289,{align:'right'}); }
+    function BA(x,by,bw,bh){pdf.setFillColor(254,252,248);pdf.setDrawColor(210,185,130);pdf.setLineWidth(.3);pdf.rect(x,by,bw,bh,'FD');pdf.setFillColor(201,152,59);pdf.rect(x,by,2,bh,'F');}
+    function BB(x,by,bw,bh){pdf.setFillColor(248,254,251);pdf.setDrawColor(130,200,155);pdf.setLineWidth(.3);pdf.rect(x,by,bw,bh,'FD');pdf.setFillColor(39,174,96);pdf.rect(x,by,2,bh,'F');}
+    function BG(x,by,bw,bh){pdf.setFillColor(252,248,240);pdf.setDrawColor(201,152,59);pdf.setLineWidth(.3);pdf.rect(x,by,bw,bh,'FD');pdf.setFillColor(201,152,59);pdf.rect(x,by,2,bh,'F');}
+    function BR(x,by,bw,bh){pdf.setFillColor(255,248,248);pdf.setDrawColor(192,57,43);pdf.setLineWidth(.3);pdf.rect(x,by,bw,bh,'FD');pdf.setFillColor(192,57,43);pdf.rect(x,by,2,bh,'F');}
+    function GR(x,by,bw,bh){pdf.setFillColor(250,250,250);pdf.setDrawColor(220,220,220);pdf.setLineWidth(.2);pdf.rect(x,by,bw,bh,'FD');}
+    function CK(sp){if(y+sp>278){y=NP();}}
+
+    // PAGE 1 COUVERTURE
+    pdf.setFillColor(255,255,255);pdf.rect(0,0,W,297,'F');
+    pdf.setFillColor(201,152,59);pdf.rect(0,0,W,8,'F');
+    pdf.setFillColor(26,26,26);pdf.rect(0,8,3,289,'F');
+    y=22;
+    pdf.setFontSize(44);pdf.setTextColor(26,26,26);pdf.setFont('helvetica','bold');pdf.text('HELIX',M+6,y);y+=10;
+    pdf.setFontSize(10);pdf.setTextColor(160,160,160);pdf.setFont('helvetica','normal');pdf.text('by Reconnect Story · @smitha_adoption · reconnectstory.com',M+6,y);y+=22;
+    pdf.setDrawColor(201,152,59);pdf.setLineWidth(.5);pdf.line(M+6,y,W-M,y);y+=12;
+    pdf.setFontSize(26);pdf.setTextColor(26,26,26);pdf.setFont('helvetica','bold');pdf.text('TON RAPPORT GÉNÉTIQUE',M+6,y);y+=8;
+    pdf.setFontSize(13);pdf.setTextColor(201,152,59);pdf.setFont('helvetica','italic');pdf.text('Personnalisé pour les adoptés · Outil éducatif, non médical',M+6,y);y+=8;
+    pdf.setFontSize(10);pdf.setTextColor(180,180,180);pdf.setFont('helvetica','normal');pdf.text('Généré le '+new Date().toLocaleDateString('fr-FR'),M+6,y);y+=22;
+
+    BR(M+6,y,CW-6,20);pdf.setFontSize(8);pdf.setTextColor(140,50,50);pdf.setFont('helvetica','bold');pdf.text('⚕️  OUTIL ÉDUCATIF · NON MÉDICAL · NON DIAGNOSTIQUE',M+12,y+7);
+    var dl=pdf.splitTextToSize('Ce rapport ne constitue pas un diagnostic médical. Pour toute question de santé, consultez votre médecin.',CW-18);
+    pdf.setFontSize(9);pdf.setTextColor(130,60,60);pdf.setFont('helvetica','normal');pdf.text(dl,M+12,y+13);y+=24;
+    BB(M+6,y,CW-6,12);pdf.setFontSize(9);pdf.setTextColor(30,120,60);pdf.text('🔒  Fichier ADN brut analysé dans ton navigateur uniquement. Jamais transmis. Aucun stockage.',M+12,y+8);y+=17;
+    BG(M+6,y,CW-6,14);var sl=pdf.splitTextToSize('🤝  130€ de cet achat financent un kit ADN complet + expédition internationale pour une famille dans un pays d'origine. Reconnect Origins, association loi 1901.',CW-18);pdf.setFontSize(9);pdf.setTextColor(140,100,20);pdf.text(sl,M+12,y+6);y+=sl.length*4.2+14;
+
+    y+=4;pdf.setFontSize(10);pdf.setTextColor(201,152,59);pdf.setFont('helvetica','bold');pdf.text('Ce rapport contient :',M+6,y);y+=8;
+    var toc=[['01','Tes origines géographiques'],['02','Tes traits physiques génétiques'],['03','Nutrition et métabolisme'],['04','Santé et signaux à surveiller'],['05','Ton profil émotionnel'],['06','Ton profil cognitif et ta mémoire'],['07','Tes capacités physiques et sportives'],['08','Ton sommeil et tes rythmes d'énergie'],['09','Ce que tes gènes disent à ton médecin'],['10','Ton arbre généalogique possible']];
+    toc.forEach(function(it){pdf.setFontSize(10);pdf.setTextColor(201,152,59);pdf.setFont('helvetica','bold');pdf.text(it[0],M+10,y);pdf.setTextColor(60,60,60);pdf.setFont('helvetica','normal');pdf.text(it[1],M+22,y);pdf.setDrawColor(230,230,230);pdf.setLineWidth(.15);pdf.line(M+6,y+3,W-M,y+3);y+=8;});
+    pdf.setFontSize(8);pdf.setTextColor(180,180,180);pdf.text('© 2025 Reconnect Adoption OÜ · Estonie',M+6,290);
+
+    // PAGE 2 INTRO
+    y=NP();
+    pdf.setFontSize(22);pdf.setTextColor(26,26,26);pdf.setFont('helvetica','bold');pdf.text('Avant de commencer.',M,y);y+=10;
+    pdf.setFontSize(12);pdf.setTextColor(60,60,60);pdf.setFont('helvetica','bold');pdf.text('Ce rapport a été conçu spécifiquement pour toi.',M,y);y+=8;
+    var intro=pdf.splitTextToSize('Grandir sans antécédents familiaux connus, c'est vivre avec un certain nombre de questions sans réponse. Pourquoi ton corps fonctionne comme il fonctionne. À qui tu ressembles biologiquement. D'où viennent certaines de tes façons d'être.
+
+Ce rapport ne peut pas répondre à toutes ces questions. Mais il peut en répondre certaines — avec précision, avec bienveillance, dans un langage accessible.
+
+Chaque section traverse la même trajectoire :
+→ Ce que tu ne savais pas avant ce rapport
+→ Ce que tes marqueurs génétiques révèlent, en langage clair
+→ Ce que ça veut dire spécifiquement pour un adopté
+→ Ce que tu peux faire concrètement cette semaine
+→ Ce que tu sais maintenant — la transformation',CW);
+    pdf.setFontSize(11);pdf.setTextColor(80,80,80);pdf.setFont('helvetica','normal');pdf.text(intro,M,y);y+=intro.length*5+14;
+    BG(M,y,CW,16);var gt=pdf.splitTextToSize('La transformation de ce rapport n'est pas dans une section. Elle est dans le chemin entier — de "je ne sais pas" à "je comprends". C'est ça, HELIX.',CW-8);pdf.setFontSize(10);pdf.setTextColor(140,100,20);pdf.setFont('helvetica','italic');pdf.text(gt,M+6,y+6);y+=gt.length*4.5+14;
+    FT('Page 2');
+
+    // 10 SECTIONS
+    var SD=[
+      {n:'01',name:'Tes origines géographiques',adopt:'Sans filiation connue, cette section t'offre un premier fil géographique. Ce ne sont pas des certitudes — ce sont des pistes que tes gènes te laissent.',hd:null},
+      {n:'02',name:'Tes traits physiques génétiques',adopt:'Tu n'as peut-être jamais su à qui tu ressemblais. Ces marqueurs t'offrent un premier miroir génétique.',hd:null},
+      {n:'03',name:'Nutrition et métabolisme',adopt:null,hd:null},
+      {n:'04',name:'Santé et signaux à surveiller',adopt:'Sans antécédents familiaux, tu n'as aucun repère lors de tes bilans médicaux.',hd:'⚕️ Informations éducatives. Consultez votre médecin.'},
+      {n:'05',name:'Ton profil émotionnel',adopt:'Ces marqueurs t'offrent un cadre pour explorer sans te juger.',hd:null},
+      {n:'06',name:'Ton profil cognitif et ta mémoire',adopt:null,hd:null},
+      {n:'07',name:'Tes capacités physiques et sportives',adopt:null,hd:null},
+      {n:'08',name:'Ton sommeil et tes rythmes d'énergie',adopt:null,hd:null},
+      {n:'09',name:'Ce que tes gènes disent à ton médecin',adopt:'Ces informations peuvent orienter une conversation avec ton médecin.',hd:'⚕️ À partager avec votre médecin avant toute décision thérapeutique.'},
+      {n:'10',name:'Ton arbre généalogique possible',adopt:'Prends le temps de la lire. C'est une histoire possible — une lettre d'un passé qui n'a pas pu te parler autrement.',hd:null},
+    ];
+
+    for(var i=0;i<SD.length;i++){
+      var s=SD[i],idx=i+1,el=document.getElementById('nt'+idx);
+      // Page A
+      y=NP();
+      pdf.setFontSize(9);pdf.setTextColor(180,180,180);pdf.setFont('helvetica','normal');pdf.text('SECTION '+s.n,M,y);y+=6;
+      pdf.setFontSize(20);pdf.setTextColor(26,26,26);pdf.setFont('helvetica','bold');pdf.text(s.name,M,y);y+=5;
+      pdf.setDrawColor(201,152,59);pdf.setLineWidth(.4);pdf.line(M,y,W-M,y);y+=10;
+      if(el){
+        var ib=el.querySelector('.intro-box');
+        if(ib){var it=ib.textContent.trim(),il=pdf.splitTextToSize(it,CW-10),ih=il.length*4.8+14;CK(ih);BA(M,y,CW,ih);pdf.setFontSize(10);pdf.setTextColor(130,100,50);pdf.setFont('helvetica','italic');pdf.text(il,M+6,y+8);y+=ih+8;}
+        var cl=el.cloneNode(true);cl.querySelectorAll('.intro-box,.transfo-box,.adopt-note,.tips-block').forEach(function(x){x.remove();});
+        var mn=(cl.textContent||'').replace(/\s+/g,' ').trim();
+        if(mn.length>10){var ml=pdf.splitTextToSize(mn,CW);pdf.setFontSize(11);pdf.setTextColor(60,60,60);pdf.setFont('helvetica','normal');ml.forEach(function(l){CK(6);pdf.text(l,M,y);y+=5.1;});}
+      }
+      FT(s.n+' / 10 →');
+      // Page B
+      y=NP();pdf.setFontSize(9);pdf.setTextColor(180,180,180);pdf.setFont('helvetica','normal');pdf.text('SECTION '+s.n+' · suite',M,y);y+=10;
+      if(s.adopt){var at=pdf.splitTextToSize(s.adopt,CW-10),ah=at.length*4.5+18;CK(ah);BG(M,y,CW,ah);pdf.setFontSize(8);pdf.setTextColor(180,120,20);pdf.setFont('helvetica','bold');pdf.text('POUR TOI EN TANT QU'ADOPTÉ·E',M+6,y+6);pdf.setFontSize(10);pdf.setTextColor(120,80,20);pdf.setFont('helvetica','normal');pdf.text(at,M+6,y+12);y+=ah+10;}
+      if(el){var tb=el.querySelector('.tips-block');if(tb){var tt=(tb.textContent||'').replace(/\s+/g,' ').trim(),tl=pdf.splitTextToSize(tt,CW-8),th=tl.length*4.5+16;CK(th);GR(M,y,CW,th);pdf.setFontSize(9);pdf.setTextColor(201,152,59);pdf.setFont('helvetica','bold');pdf.text('CE QUE TU PEUX FAIRE CONCRÈTEMENT',M+4,y+6);pdf.setFontSize(10);pdf.setTextColor(80,80,80);pdf.setFont('helvetica','normal');pdf.text(tl,M+4,y+12);y+=th+10;}}
+      if(el){var tb2=el.querySelector('.transfo-box');if(tb2){var tt2=(tb2.textContent||'').trim(),tl2=pdf.splitTextToSize(tt2,CW-10),th2=tl2.length*4.8+16;CK(th2);BB(M,y,CW,th2);pdf.setFontSize(9);pdf.setTextColor(30,120,60);pdf.setFont('helvetica','bold');pdf.text('CE QUE TU SAIS MAINTENANT',M+6,y+6);pdf.setFontSize(10);pdf.setTextColor(30,100,50);pdf.setFont('helvetica','italic');pdf.text(tl2,M+6,y+12);y+=th2+8;}}
+      if(s.hd){var hl=pdf.splitTextToSize(s.hd,CW-8),hh=hl.length*4.5+10;CK(hh);BR(M,y,CW,hh);pdf.setFontSize(9.5);pdf.setTextColor(130,60,60);pdf.setFont('helvetica','normal');pdf.text(hl,M+6,y+6);y+=hh;}
+      FT(s.n+' / 10');
+    }
+
+    // PAGE 23 SYNTHÈSE
+    y=NP();
+    pdf.setFontSize(22);pdf.setTextColor(26,26,26);pdf.setFont('helvetica','bold');pdf.text('La transformation.',M,y);y+=10;
+    pdf.setFontSize(11);pdf.setTextColor(80,80,80);pdf.setFont('helvetica','normal');
+    var sy=pdf.splitTextToSize('Tu as traversé 10 sections. Voici ce que tu emportes :',CW);pdf.text(sy,M,y);y+=sy.length*5+10;
+    var items=[['🌍','Origines','Un premier fil géographique là où il n'y avait rien.'],['💫','Traits','Un premier miroir génétique. Quelque chose de toi, biologiquement.'],['🥗','Nutrition','Tu comprends pourquoi certains aliments te font cet effet.'],['❤️','Santé','Des signaux concrets à donner à ton médecin.'],['🧠','Émotions','Un langage biologique pour tes émotions. Ce n'est plus juste "je suis comme ça".'],['🔬','Cognition','Tu sais comment ton cerveau fonctionne, pour quoi il est fait.'],['⚡','Sport','Tu sais pour quoi ton corps est génétiquement fait.'],['🌙','Sommeil','Un cadre biologique pour tes rythmes. Ce n'est plus de la volonté.'],['💊','Médecin','Tu entres différemment dans un cabinet médical.'],['🌳','Histoire','Une histoire possible de là d'où tu viens. Un premier "peut-être".']];
+    items.forEach(function(it){CK(16);GR(M,y,CW,14);pdf.setFontSize(11);pdf.setTextColor(201,152,59);pdf.setFont('helvetica','bold');pdf.text(it[0]+' '+it[1],M+4,y+6);pdf.setTextColor(60,60,60);pdf.setFont('helvetica','normal');pdf.text(it[2],M+38,y+6);y+=16;});
+    y+=10;CK(22);BB(M,y,CW,22);pdf.setFontSize(12);pdf.setTextColor(30,120,60);pdf.setFont('helvetica','bold');pdf.text('Tu es passé·e de "je ne sais pas" à quelque chose.',M+6,y+8);pdf.setFontSize(11);pdf.setTextColor(30,100,50);pdf.setFont('helvetica','italic');pdf.text('Un début. Un vocabulaire pour te raconter biologiquement. C'est ça, HELIX.',M+6,y+15);
+    FT('Synthèse · Page 23');
+
+    // PAGE 24 PARTAGE
+    y=NP();y+=10;
+    pdf.setFontSize(28);pdf.setTextColor(26,26,26);pdf.setFont('helvetica','bold');pdf.text('Ce rapport t'a touché·e ?',M,y);y+=10;
+    pdf.setFontSize(20);pdf.setTextColor(201,152,59);pdf.setFont('helvetica','italic');pdf.text('Dis-le.',M,y);y+=16;
+    var sht=pdf.splitTextToSize('Un adopté cherche peut-être cet outil en ce moment. Un partage peut changer quelque chose pour quelqu'un qui te ressemble.',CW);pdf.setFontSize(12);pdf.setTextColor(100,100,100);pdf.setFont('helvetica','normal');pdf.text(sht,M,y);y+=sht.length*5.5+16;
+    pdf.setFontSize(16);pdf.setTextColor(201,152,59);pdf.setFont('helvetica','bold');pdf.text('@smitha_adoption',M,y);y+=8;
+    pdf.setFontSize(11);pdf.setTextColor(150,150,150);pdf.setFont('helvetica','normal');pdf.text('#HELIX   #adopté   #origines   #reconnectstory',M,y);y+=7;pdf.text('helix.reconnectstory.com',M,y);y+=24;
+    var solt=pdf.splitTextToSize('130€ de ton achat ont financé un kit ADN complet + expédition internationale pour une famille dans un pays d'origine. 1 acheté = 1 test entier financé — pas un pourcentage vague, un vrai test. Via Reconnect Origins, association loi 1901.',CW-12);
+    var solh=solt.length*4.5+18;BG(M,y,CW,solh);pdf.setFontSize(10);pdf.setTextColor(140,100,20);pdf.setFont('helvetica','bold');pdf.text('🤝  Solidarité & Reconnect Origins',M+6,y+7);pdf.setFont('helvetica','normal');pdf.setTextColor(120,80,20);pdf.text(solt,M+6,y+14);
+    FT('Page 24 · Fin du rapport');
+
+    pdf.save('HELIX_Rapport_'+new Date().toISOString().slice(0,10)+'.pdf');
+    console.log('PDF OK: '+pdf.getNumberOfPages()+' pages');
+  } catch(e) { console.error('PDF Error:',e); alert('Erreur PDF : '+e.message); }
+  btn.disabled=false; btn.textContent='📄 Télécharger mon rapport PDF';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  var p=new URLSearchParams(window.location.search);
+  var sid=p.get('session_id');
+  var lang=p.get('lang')||sessionStorage.getItem('helix_lang')||'fr';
+  if(sid&&sid!=='demo') loadFromAPI(sid,lang);
+});
+</script>
+</body>
+</html>
